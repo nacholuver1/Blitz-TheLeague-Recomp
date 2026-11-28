@@ -1,0 +1,29 @@
+diff --git a/src/ui/overlay/debug_overlay.cpp b/src/ui/overlay/debug_overlay.cpp
+index 0d71d84..f18b5a9 100644
+--- a/src/ui/overlay/debug_overlay.cpp
++++ b/src/ui/overlay/debug_overlay.cpp
+@@ -77,21 +77,9 @@ bool DebugOverlayDialog::Draw(ImGuiIO& io) {
+   }
+   ImGui::End();
+ 
+-  auto text_size = ImGui::CalcTextSize(rex::GetBuildStamp());
+-  f32 padding = ImGui::GetStyle().WindowPadding.x * 2.0f;
+-  f32 bottom_offset = io.DisplaySize.y * 0.03f;
+-  ImGui::SetNextWindowPos(ImVec2((io.DisplaySize.x - text_size.x - padding) * 0.5f,
+-                                 io.DisplaySize.y - text_size.y - bottom_offset));
+-  ImGui::SetNextWindowSize(ImVec2(0, 0));
+-  ImGui::PushStyleColor(ImGuiCol_Text, ToImVec4(context_.base.ui.GetStyle().debug.muted_text));
+-  if (ImGui::Begin("##watermark", nullptr,
+-                   ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoBackground |
+-                       ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoNav |
+-                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize)) {
+-    ImGui::TextUnformatted(rex::GetBuildStamp());
+-  }
+-  ImGui::End();
+-  ImGui::PopStyleColor();
++  // Blitz: no build-stamp watermark over the game picture (players asked for it to go; the
++  // stamp is still in the log).
++  (void)io;
+   return true;
+ }
+ 
