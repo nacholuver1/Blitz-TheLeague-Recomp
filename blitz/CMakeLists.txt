@@ -37,7 +37,10 @@ if (NOT WIN32)
 endif ()
 
 if (WIN32)
-  add_executable(blitz WIN32 src/main.cpp)
+  # Version information in the exe (Properties > Details), from project(VERSION).
+  enable_language(RC)
+  configure_file(src/blitz.rc.in "${CMAKE_CURRENT_BINARY_DIR}/blitz.rc" @ONLY)
+  add_executable(blitz WIN32 src/main.cpp "${CMAKE_CURRENT_BINARY_DIR}/blitz.rc")
 else ()
   add_executable(blitz src/main.cpp)
 endif ()
