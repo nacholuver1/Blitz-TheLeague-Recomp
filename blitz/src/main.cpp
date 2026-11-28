@@ -127,6 +127,12 @@ class BlitzApp : public rex::app::TitleApp {
     // "fast" (asynchronous) is enough for those and doesn't stall the GPU: 4x went
     // from 30-39 fps with "full" to a solid 60 (2026-11-27; helmets, sideline and a
     // career session at 3x checked by the player).
+    // Not "some" (Blitz 2's default since 1.2.6: reads a resolve back only when it
+    // isn't already cached). Attract demo, ABBA, 2026-11-28: it used 8-17% less CPU
+    // but gave no real fps gain: tied at 60 at 3x and 4x (also with the game on
+    // 4 cores + SMT, boost off), and at 6x on those 4 cores (~40 fps, GPU 99%) the
+    // mean was 42.2 against 40.3 over 7 runs, inside the demo's own 40-47 spread. Not
+    // worth the risk to the one-time helmet-logo bake that readback exists for.
     DefaultSetting("gpu.xenos.readback_resolve", "fast");
     // With async compilation, draws whose pipeline isn't ready are skipped. The
     // helmet logo is baked once when a campaign loads, so a skipped bake leaves
