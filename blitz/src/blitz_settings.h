@@ -65,6 +65,11 @@ class BlitzSettings : public rex::SettingOwner {
               "every other vblank: full game speed on PCs that can't hold 60). Not set: the "
               "first-start hardware check asks on a PC below the bar",
               rex::Allowed("60", "30"));
+  REX_SETTING(bool, unlock_all, false,
+              "Show every extra as unlocked: Quick Play bonus modes, touchdown codes, "
+              "cheerleaders, concept art, media and trailers. Your save keeps what you really "
+              "earned, so turning it off puts things back (accolades and achievements are not "
+              "touched)");
 };
 
 BlitzSettings& Settings();

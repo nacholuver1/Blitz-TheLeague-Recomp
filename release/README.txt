@@ -47,6 +47,10 @@ Settings
   GPU instead of spinning a whole CPU core, as it did on the Xbox: less CPU
   use, which helps laptops and handhelds keep their speed. "Console" brings
   the old behaviour back.
+  "Unlock all extras: On" shows every Quick Play bonus mode, touchdown code,
+  cheerleader, concept art piece, media clip and trailer as unlocked. Your
+  save keeps only what you really earned, so switching it Off puts everything
+  back. Accolades and achievements are not touched.
 
 Updates
   The launcher asks GitHub for a newer release when it opens. When there is
@@ -72,6 +76,7 @@ Command-line options (every setting in blitz.toml works as --section.name=value)
                               keeps its layout and is stretched to fit)
   --blitz.smart_wait=false    the Xbox's busy waits (more CPU; for testing)
   --blitz.wait_spin_us=100 --blitz.wait_sleep_us=100   smart wait timing
+  --blitz.unlock_all=true     show every extra as unlocked (save unchanged)
   Note: options given on the command line are saved to blitz.toml if you
   change a setting in the menu during that run.
 

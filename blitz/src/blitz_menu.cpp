@@ -84,6 +84,7 @@ enum Row {
   kFpsCounter,
   kSmartWait,
   kLauncherAtStart,
+  kUnlockAll,
   kCloseMenu,
   kQuit,
 };
@@ -91,11 +92,11 @@ enum Row {
 const std::vector<Row> kLauncherRows = {
     kStartGame, kUpdates, kDisplayMode, kRenderRes,  kFrameRate, kAntiAlias,  kUpscaling, kFiltering,
     kAspect,    kScreenShape, kVolume,  kMuteUnfocused, kAudioBuffer, kFpsCounter,
-    kSmartWait, kLauncherAtStart, kQuit};
+    kSmartWait, kLauncherAtStart, kUnlockAll, kQuit};
 const std::vector<Row> kInGameRows = {
     kDisplayMode, kRenderRes,  kFrameRate,  kAntiAlias,   kUpscaling, kFiltering,
     kAspect,      kScreenShape, kVolume,     kMuteUnfocused, kAudioBuffer,  kFpsCounter,
-    kSmartWait, kLauncherAtStart, kCloseMenu, kQuit};
+    kSmartWait, kLauncherAtStart, kUnlockAll, kCloseMenu, kQuit};
 
 constexpr const char* kRestartSettings[] = {"gpu.resolution_scale_x", "gpu.xenos.swap_post_effect",
                                             "blitz.aspect_ratio",
@@ -183,6 +184,7 @@ const char* Label(Row row) {
     case kFpsCounter: return "FPS counter";
     case kSmartWait: return "CPU waits";
     case kLauncherAtStart: return "Launcher at startup";
+    case kUnlockAll: return "Unlock all extras";
     case kCloseMenu: return "Close menu";
     case kQuit: return "Quit";
   }
@@ -221,6 +223,7 @@ const char* Note(Row row) {
     case kFpsCounter: return "Show frame rate in the corner (also F3).";
     case kSmartWait: return "Smart: idle threads sleep (less CPU, cooler laptops). Console: as the Xbox.";
     case kLauncherAtStart: return "Off starts the game directly. F1 / Esc / Guide still open this menu.";
+    case kUnlockAll: return "Bonus modes, TD codes, cheerleaders, concept art, media, trailers. Your save keeps what you earned.";
     case kCloseMenu: return "Back to the game.";
     case kQuit: return nullptr;
   }
@@ -259,6 +262,7 @@ std::string Value(Row row) {
     case kFpsCounter: return GetBool("blitz.show_fps") ? "On" : "Off";
     case kSmartWait: return GetBool("blitz.smart_wait") ? "Smart" : "Console";
     case kLauncherAtStart: return GetBool("blitz.launcher") ? "On" : "Off";
+    case kUnlockAll: return GetBool("blitz.unlock_all") ? "On" : "Off";
     default: return {};
   }
 }
@@ -552,6 +556,7 @@ class BlitzMenu final : public rex::ui::IDialog {
       }
       case kSmartWait: SetBool("blitz.smart_wait", !GetBool("blitz.smart_wait")); break;
       case kLauncherAtStart: SetBool("blitz.launcher", !GetBool("blitz.launcher")); break;
+      case kUnlockAll: SetBool("blitz.unlock_all", !GetBool("blitz.unlock_all")); break;
       case kUpdates: {
         const bool on = !GetBool("blitz.check_updates");
         SetBool("blitz.check_updates", on);

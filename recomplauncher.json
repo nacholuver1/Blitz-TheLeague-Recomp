@@ -168,6 +168,15 @@
         { "label": "Max (64)", "set": { "apu/max_queued_frames": "64" } }
       ],
       "defaults": { "apu/max_queued_frames": "8" }
+    },
+    {
+      "id": "unlock_all", "label": "Unlock all extras", "group": "Cheats",
+      "help": "Quick Play bonus modes, touchdown codes, cheerleaders, concept art, media and trailers show as unlocked. Your save keeps what you really earned, so Off puts things back.",
+      "choices": [
+        { "label": "Off", "set": { "blitz/unlock_all": "false" } },
+        { "label": "On", "set": { "blitz/unlock_all": "true" } }
+      ],
+      "defaults": { "blitz/unlock_all": "false" }
     }
   ],
   "actions": [

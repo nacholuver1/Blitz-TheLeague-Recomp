@@ -33,6 +33,47 @@
 #include <rex/logging/log_category.h>
 
 // ---------------------------------------------------------------------------
+// Unlock all extras (blitz.unlock_all).
+//
+// The game has 162 unlockables. Each has a 12-byte entry in a static table at
+// 0x82845938: +0 the unlock-condition function, +8 the category (0 accolades,
+// 1 Xbox Live achievements, 2 cheerleaders, 3 Quick Play game options (bonus
+// modes), 4 trailers, 5 concept art, 6 media, 7 touchdown codes, 8 campaign
+// bank money, -1 none). What the player has earned is a 162-bit set in the
+// unlock manager (manager +4). Its one reader is sub_823A2040(manager, index),
+// which returns the bit; its 9 call sites only read the answer (menus, the
+// mode list, the code mask, the "is this mode unlocked" query sub_822661A0).
+// Earning never goes through it: the condition updater sub_823A2090 reads the
+// bit inline and sets it through sub_823A2120, the only setter.
+//
+// With the setting on, the reader answers "unlocked" for categories 2-7. The
+// bits themselves are never written, so the save keeps what was really earned
+// and switching off puts everything back.
+// ---------------------------------------------------------------------------
+namespace {
+constexpr u32 kUnlockables = 162;
+constexpr u32 kUnlockTable = 0x82845938;  // 12 bytes per unlockable, +8 = category
+
+bool UnlockCategory(u32 category) { return category >= 2 && category <= 7; }
+
+std::mutex g_unlock_log_mutex;
+std::unordered_map<u32, u32> g_unlock_callers;
+}  // namespace
+
+REX_HOOK_RAW(sub_823A2040) {
+  const u32 index = ctx.r4.u32;
+  const u32 caller = static_cast<u32>(ctx.lr);
+  __imp__sub_823A2040(ctx, base);
+  if ((ctx.r3.u32 & 0xFF) != 0 || index >= kUnlockables || !blitz::Settings().unlock_all.Get())
+    return;
+  if (!UnlockCategory(REX_LOAD_U32(kUnlockTable + index * 12 + 8))) return;
+  ctx.r3.u64 = 1;
+  std::lock_guard<std::mutex> lock(g_unlock_log_mutex);
+  if (g_unlock_callers[caller]++ == 0)
+    REXLOG_INFO("blitz: unlock_all answers 'unlocked' to caller {:08X} (item {})", caller, index);
+}
+
+// ---------------------------------------------------------------------------
 // Recursive-lock wrapper race fix (boot hang in the resource loader).
 //
 // The game wraps every RTL_CRITICAL_SECTION in a small recursive lock:
