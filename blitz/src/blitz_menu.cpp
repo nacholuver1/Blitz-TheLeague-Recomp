@@ -301,11 +301,13 @@ class BlitzMenu final : public rex::ui::IDialog {
     status_.clear();
     quit_armed_ = false;
     wait_release_ = true;  // swallow the press that opened the menu
+    closing_ = false;
   }
   void OnClose() override {}
 
   bool Draw(ImGuiIO& io) override {
     if (io.DisplaySize.x <= 0 || io.DisplaySize.y <= 0) return true;
+    if (closing_) return true;  // the posted ShowOverlay(false) below removes us
     bool keep_open = true;
     const int n = static_cast<int>(rows_.size());
 
@@ -472,6 +474,16 @@ class BlitzMenu final : public rex::ui::IDialog {
     p.Text(px + pw - 34 * scale - p.TextWidth(ver.c_str(), 0.75f), y + lh * 1.3f, ver.c_str(), hint, 0.75f);
     if (popup_) DrawPopup(dl, io, p, scale);
     ImGui::End();
+    if (!keep_open && !launcher_) {
+      // The in-game menu is an overlay: close it through the overlay registry, as F1 and
+      // the Guide chord do. Returning false here would only drop the dialog, and the
+      // registry would never lift the input block it took for WantsExclusiveInput(), so
+      // the game would read a neutral pad for the rest of the session (looked like a
+      // freeze after B / Esc / "Close menu"; 1.2.6 and earlier).
+      closing_ = true;
+      ui_.PostTask([&ui = ui_] { ui.ShowOverlay(kMenuOverlayName, false); });
+      return true;
+    }
     return keep_open;
   }
 
@@ -578,6 +590,7 @@ class BlitzMenu final : public rex::ui::IDialog {
   int sel_ = 0;
   bool quit_armed_ = false;
   bool wait_release_ = true;
+  bool closing_ = false;  // in-game close posted, waiting for the overlay registry
   bool back_pressed_ = false;
   bool offered_ = false;  // the update popup was shown for the release found
   bool popup_ = false;
