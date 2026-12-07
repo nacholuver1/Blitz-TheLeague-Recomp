@@ -1,0 +1,28 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Blitz: The League",
+  "wikidata": "Q4926943",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "Linux"
+  ],
+  "toolchain": "ReXGlue",
+  "original": {
+    "region": "USA, Europe",
+    "sha1": "80416c135d5cb42c37ee1ebb6cbc74aaf4adfb4f"
+  },
+  "launchers": [
+    {
+      "path": "recomplauncher.json"
+    }
+  ],
+  "maintainers": [
+    {
+      "name": "nacholuver1",
+      "link": "https://github.com/nacholuver1"
+    }
+  ]
+}
