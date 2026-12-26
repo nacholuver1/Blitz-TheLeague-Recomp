@@ -20,8 +20,8 @@ body:
     id: version
     attributes:
       label: Release version
-      description: From the download's file name, e.g. 1.0.0. Say so if you built it from source (and which commit).
-      placeholder: "1.0.0"
+      description: From the download's file name, e.g. 1.2.7. Say so if you built it from source (and which commit).
+      placeholder: "1.2.7"
     validations:
       required: true
 
