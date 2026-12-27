@@ -1,6 +1,6 @@
 # Blitz: The League — native PC recompilation
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a> <a href="https://recompendium.com/en/recomp/blitz-the-league/"><img alt="Recompendium status" src="https://recompendium.com/insignias/recomp/blitz-the-league.svg"></a>
 
 An unofficial native Windows and Linux port of **Blitz: The League** (Xbox 360, 2006), made by
 *static recompilation* with the [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk).
