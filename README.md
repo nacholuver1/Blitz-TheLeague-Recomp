@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.png" alt="Blitz: The League Recompiled" width="520">
+</p>
+
 # Blitz: The League — native PC recompilation
 
 <a href="https://github.com/nacholuver1/Blitz-TheLeague-Recomp/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/nacholuver1/Blitz-TheLeague-Recomp/total?style=flat-square&label=downloads"></a> <a href="https://github.com/nacholuver1/Blitz-TheLeague-Recomp/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/nacholuver1/Blitz-TheLeague-Recomp?style=flat-square&label=release"></a> <img alt="Windows x64" src="https://img.shields.io/badge/Windows_x64-0078D6?style=flat-square"> <img alt="Linux x64" src="https://img.shields.io/badge/Linux_x64-333333?style=flat-square&logo=linux&logoColor=white"> <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
